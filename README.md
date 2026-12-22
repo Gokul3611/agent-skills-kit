@@ -1,56 +1,86 @@
 # agent-skills-kit
 
-One-command installer for the **12 core AI coding skills** plus **Always-On Global Guardrails** and the **5-Step Workflow** across **Claude Code**, **Codex**, and **Antigravity (AGY)**.
+A cross-agent skill and workflow kit following the open **Agent Skills** standard — usable natively in **Claude Code**, **OpenAI Codex**, and **Google Antigravity (AGY)**.
 
-## Quick Install
+No `curl | bash` scripts. No overwriting your personal config files. Install only what matches your tool.
 
-### macOS / Linux
+---
+
+## Install the Workflow Skill
+
+### Option A — Universal (`npx skills`) — Claude Code, Codex, AGY
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Gokul3611/agent-skills-kit/main/install.sh | bash
+# Interactive (pick your agent)
+npx skills add Gokul3611/agent-skills-kit
+
+# Or target a specific agent
+npx skills add Gokul3611/agent-skills-kit --agent claude-code
+npx skills add Gokul3611/agent-skills-kit --agent codex
+npx skills add Gokul3611/agent-skills-kit --agent antigravity
 ```
 
-### Windows (PowerShell)
-```powershell
-irm https://raw.githubusercontent.com/Gokul3611/agent-skills-kit/main/install.ps1 | iex
+### Option B — Claude Code Plugin Marketplace
+```bash
+claude plugin marketplace add Gokul3611/agent-skills-kit
+claude plugin install gokul-workflow@gokul-skills
 ```
 
-## Options
+### Option C — Antigravity (AGY) Import
+If you already installed the Claude plugin above:
+```bash
+agy plugin import claude
+agy plugin list
+```
 
-| Goal | macOS / Linux | Windows PowerShell |
+---
+
+## Optional: Always-On Global Rules Template
+
+If you want the guardrails active on *every* prompt without invoking a skill, copy [`rules/CORE_RULES.md`](rules/CORE_RULES.md) into your tool's global instructions file:
+
+| Tool | Global Rules File |
+|---|---|
+| **Claude Code** | `~/.claude/CLAUDE.md` |
+| **Codex** | `~/.codex/AGENTS.md` |
+| **Antigravity (AGY)** | `~/.gemini/GEMINI.md` |
+
+---
+
+## Upstream Skills Referenced by This Workflow
+
+Install only the ones you actually use, directly from each original author:
+
+| Skill | Stage / Role | Install Command |
 |---|---|---|
-| One tool only (`claude`, `codex`, `agy`) | `curl -fsSL https://raw.githubusercontent.com/Gokul3611/agent-skills-kit/main/install.sh \| bash -s -- --target claude` | `& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Gokul3611/agent-skills-kit/main/install.ps1))) -Target claude` |
-| Update existing repos | `bash install.sh --update` | `.\install.ps1 -Update` |
-| Skills only (don't touch rules files) | `bash install.sh --skip-rules` | `.\install.ps1 -SkipRules` |
+| [`addyosmani/agent-skills`](https://github.com/addyosmani/agent-skills) | Core discipline + Stage 1 `/plan` & Stage 4 `/test` | `npx skills add addyosmani/agent-skills` |
+| [`mattpocock/skills`](https://github.com/mattpocock/skills) | Stage 2 `/grill-me` | `npx skills add mattpocock/skills` |
+| [`obra/superpowers`](https://github.com/obra/superpowers) | Stage 3 implementation & TDD | `npx skills add obra/superpowers` |
+| [`multica-ai/andrej-karpathy-skills`](https://github.com/multica-ai/andrej-karpathy-skills) | Minimal/surgical coding guardrails | `npx skills add multica-ai/andrej-karpathy-skills` |
+| [`DietrichGebert/ponytail`](https://github.com/DietrichGebert/ponytail) | YAGNI / reuse-first guardrail | `npx skills add DietrichGebert/ponytail` |
+| [`JuliusBrussee/caveman`](https://github.com/JuliusBrussee/caveman) | Ultra-concise output mode | `npx skills add JuliusBrussee/caveman` |
+| [`nextlevelbuilder/ui-ux-pro-max-skill`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Stage 3 UI styling & palettes | `npx skills add nextlevelbuilder/ui-ux-pro-max-skill` |
+| [`pbakaus/impeccable`](https://github.com/pbakaus/impeccable) | Stage 3 UI audit & polish | `npx skills add pbakaus/impeccable` |
+| [`Graphify-Labs/graphify`](https://github.com/Graphify-Labs/graphify) | Stage 1 & 5 dependency graph | `npx skills add Graphify-Labs/graphify` |
+| [`KnowifyLab/Understand-Anything`](https://github.com/KnowifyLab/Understand-Anything) | Codebase onboarding & tours | `npx skills add KnowifyLab/Understand-Anything` |
+| [`anthropics/skills`](https://github.com/anthropics/skills) | Excel, Word, PDF, MCP, artifacts | `npx skills add anthropics/skills` |
+| [`affaan-m/ECC`](https://github.com/affaan-m/ECC) | On-demand stack rules (don't load all globally) | `npx skills add affaan-m/ECC` |
 
-## What It Installs
+Credits belong to each upstream author.
 
-### Global Config Locations
-| Tool | Skills Folder | Rules File |
-|---|---|---|
-| **Claude Code** | `~/.claude/skills/` | `~/.claude/CLAUDE.md` |
-| **Codex** | `~/.codex/skills/` | `~/.codex/AGENTS.md` |
-| **Antigravity (AGY)** | `~/.gemini/config/skills/` | `~/.gemini/GEMINI.md` |
+---
 
-Rules are wrapped in `<!-- BEGIN agent-skills-kit -->` / `<!-- END agent-skills-kit -->` markers and existing rules files are backed up to `.bak` first—so re-running is safe and idempotent.
-
-### Included Skills (12 Core Packs)
-| Skill | Upstream Repo | Role |
-|---|---|---|
-| `superpowers` | [obra/superpowers](https://github.com/obra/superpowers) | Stage 3 implementation workflow |
-| `mattpocock-skills` | [mattpocock/skills](https://github.com/mattpocock/skills) | Stage 2 `/grill-me` stress-testing |
-| `addyosmani-agent-skills` | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | Core verification + Stage 1 `/plan` & Stage 4 `/test` |
-| `andrej-karpathy-skills` | [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | Always-on minimal/surgical coding rules |
-| `ponytail` | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | Always-on YAGNI / reuse-first guardrail |
-| `caveman` | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Always-on ultra-concise output |
-| `everything-claude-code` | [affaan-m/ECC](https://github.com/affaan-m/ECC) | On-demand stack rules (never loaded globally) |
-| `anthropic-skills` | [anthropics/skills](https://github.com/anthropics/skills) | Excel, Word, PDF, MCP, artifacts |
-| `ui-ux-pro-max` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Domain UI styling & palettes |
-| `impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | UI audit & anti-AI-cliché polish |
-| `graphify` | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | Codebase dependency graph |
-| `understand-anything` | [KnowifyLab/Understand-Anything](https://github.com/KnowifyLab/Understand-Anything) | Interactive architecture walkthrough |
-
-All upstream repositories are cloned with `--depth 1` into `~/.agent-skills-kit/repos/` and linked into each tool's global skills folder. Credits go to each original author.
-
-## Requirements
-- `git`
-- `curl` or `wget` (macOS/Linux; PowerShell uses `Invoke-WebRequest`)
+## Repository Layout
+```text
+agent-skills-kit/
+├── .claude-plugin/
+│   ├── marketplace.json     # Claude Code plugin marketplace catalog
+│   └── plugin.json          # Claude Code plugin manifest
+├── .codex-plugin/
+│   └── plugin.json          # OpenAI Codex plugin manifest
+├── skills/
+│   └── gokul-workflow/
+│       └── SKILL.md         # Standard Agent Skills package
+├── rules/
+│   └── CORE_RULES.md        # Copy-paste global rules template
+└── README.md
+```

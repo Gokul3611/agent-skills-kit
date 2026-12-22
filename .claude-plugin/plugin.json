@@ -1,0 +1,12 @@
+{
+  "name": "gokul-workflow",
+  "version": "1.0.0",
+  "description": "Always-on coding guardrails (Karpathy, Ponytail, Caveman, Verification) and 5-step workflow router.",
+  "author": {
+    "name": "Gokul",
+    "url": "https://github.com/Gokul3611"
+  },
+  "repository": "https://github.com/Gokul3611/agent-skills-kit",
+  "license": "MIT",
+  "skills": "./skills/"
+}

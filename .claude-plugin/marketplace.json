@@ -1,0 +1,14 @@
+{
+  "name": "gokul-skills",
+  "owner": {
+    "name": "Gokul",
+    "url": "https://github.com/Gokul3611"
+  },
+  "plugins": [
+    {
+      "name": "gokul-workflow",
+      "description": "Always-on coding guardrails (Karpathy, Ponytail, Caveman, Verification) and 5-step workflow router for Claude Code, Codex, and Antigravity.",
+      "source": "./"
+    }
+  ]
+}
