@@ -1,3 +1,8 @@
+---
+trigger: always_on
+description: Always-on engineering guardrails (Karpathy rules, Ponytail, Caveman, Addy Osmani verification) and 5-step workflow routing.
+---
+
 # Global Guardrails & 5-Step Workflow
 
 ## Skill Usage Reporting

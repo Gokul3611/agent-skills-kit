@@ -25,11 +25,14 @@ claude plugin marketplace add Gokul3611/agent-skills-kit
 claude plugin install gokul-workflow@gokul-skills
 ```
 
-### Option C — Antigravity (AGY) Import
-If you already installed the Claude plugin above:
+### Option C — Antigravity (AGY) Plugin
+```bash
+agy plugin install https://github.com/Gokul3611/agent-skills-kit
+agy plugin list
+```
+Or, if you already installed the Claude plugin above:
 ```bash
 agy plugin import claude
-agy plugin list
 ```
 
 ---
@@ -72,6 +75,8 @@ Credits belong to each upstream author.
 ## Repository Layout
 ```text
 agent-skills-kit/
+├── .antigravity-plugin/
+│   └── plugin.json          # Antigravity (AGY) plugin manifest
 ├── .claude-plugin/
 │   ├── marketplace.json     # Claude Code plugin marketplace catalog
 │   └── plugin.json          # Claude Code plugin manifest

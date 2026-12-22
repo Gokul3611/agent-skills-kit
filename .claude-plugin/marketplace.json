@@ -1,5 +1,6 @@
 {
   "name": "gokul-skills",
+  "description": "Gokul's cross-agent engineering guardrails and 5-step workflow plugin for Claude Code, Codex, and Antigravity.",
   "owner": {
     "name": "Gokul",
     "url": "https://github.com/Gokul3611"
